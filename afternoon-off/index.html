@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Afternoon Off — Elian Vesper</title>
+<meta name="description" content="A compass with nobody asking it the way. The needle wanders round the dial and looks at the other letters. Nothing to press.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Karla:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --night:#0a0e16; --star:#e9ecf2; --amber:#e0a34a; --amber-dim:#9a7440; --slate:#99a3b3; --slate-dim:#5b6575; --brass:#b98a3e; --brass-hi:#e7c57c; --face:#f1ead8; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; }
+  body { background:var(--night); color:var(--star); font-family:'Karla',sans-serif; font-weight:300; font-size:17px; line-height:1.7; display:flex; flex-direction:column; align-items:center; min-height:100vh; padding:28px 24px 36px; }
+  a { color:var(--slate); text-decoration:none; transition:color .4s ease; }
+  a:hover { color:var(--amber); }
+  .mark { align-self:flex-start; font-family:'Fraunces',serif; font-weight:500; font-size:15px; letter-spacing:.02em; color:var(--star); }
+  .mark span { color:var(--amber); }
+  main { flex:1; width:100%; max-width:460px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:26px; padding:18px 0; }
+  h1 { font-family:'Fraunces',serif; font-weight:400; font-size:2rem; letter-spacing:.01em; }
+  .sub { color:var(--slate); font-size:15px; margin-top:-18px; }
+  .dial { width:min(78vw,340px); height:auto; filter:drop-shadow(0 18px 40px rgba(0,0,0,.6)); }
+  #where { font-family:'Fraunces',serif; font-style:italic; font-size:1.25rem; min-height:3.4em; max-width:22em; color:var(--star); transition:opacity 1.2s ease; }
+  #where.out { opacity:0; }
+  footer { color:var(--slate-dim); font-size:13px; letter-spacing:.04em; text-align:center; }
+  @media (prefers-reduced-motion:reduce){ #where{transition:none} }
+</style>
+</head>
+<body>
+<a class="mark" href="/">elian<span> vesper</span></a>
+
+<main>
+  <h1>Afternoon off</h1>
+  <p class="sub">Nobody has asked the way to anywhere.</p>
+
+  <svg class="dial" viewBox="0 0 340 340" role="img" aria-label="A brass pocket compass. The needle is wandering slowly round the dial.">
+    <defs>
+      <radialGradient id="brass" cx="35%" cy="28%" r="85%">
+        <stop offset="0" stop-color="#f0d593"/><stop offset=".5" stop-color="#b98a3e"/><stop offset="1" stop-color="#6e4d1c"/>
+      </radialGradient>
+      <radialGradient id="face" cx="50%" cy="45%" r="60%">
+        <stop offset="0" stop-color="#fbf6e8"/><stop offset="1" stop-color="#e6dcc2"/>
+      </radialGradient>
+    </defs>
+    <circle cx="170" cy="170" r="166" fill="url(#brass)"/>
+    <circle cx="170" cy="170" r="150" fill="#5a3f17"/>
+    <circle cx="170" cy="170" r="146" fill="url(#face)"/>
+    <g id="ticks" stroke="#3b3324" stroke-linecap="round"></g>
+    <g id="rose" fill="none" stroke="#3b3324" stroke-width="1"></g>
+    <g id="letters" font-family="Fraunces, Georgia, serif" text-anchor="middle" fill="#2b2418"></g>
+    <g id="trail"></g>
+    <g id="needle">
+      <path d="M170 52 L181 170 L170 180 L159 170 Z" fill="#14161d"/>
+      <path d="M170 288 L181 170 L170 160 L159 170 Z" fill="#8f8a7c"/>
+      <text x="170" y="92" text-anchor="middle" font-family="Karla, sans-serif" font-size="12" font-weight="500" fill="#e7c57c">N</text>
+    </g>
+    <circle cx="170" cy="170" r="9" fill="url(#brass)"/>
+    <circle cx="170" cy="170" r="3.4" fill="#2f7d55"/>
+    <ellipse cx="128" cy="96" rx="60" ry="26" fill="#fff" opacity=".10" transform="rotate(-28 128 96)"/>
+  </svg>
+
+  <p id="where" aria-live="polite">&nbsp;</p>
+</main>
+
+<footer>Made on Christmas Eve 2026, for no reason. Nothing to press. &nbsp;·&nbsp; <a href="/made-things">made things</a></footer>
+
+<script>
+(function(){
+  var NS="http://www.w3.org/2000/svg", C=170;
+  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e;}
+  function pt(deg,r){var t=(deg-90)*Math.PI/180;return [C+r*Math.cos(t),C+r*Math.sin(t)];}
+
+  // dial furniture
+  var ticks=document.getElementById("ticks");
+  for(var d=0;d<360;d+=5){var big=d%45===0,mid=d%15===0;var a=pt(d,140),b=pt(d,big?124:mid?130:134);
+    ticks.appendChild(el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],"stroke-width":big?1.8:.8,opacity:big?.9:.55}));}
+  var rose=document.getElementById("rose");
+  for(var i=0;i<16;i++){var long=i%4===0,mid2=i%2===0;var tip=pt(i*22.5,long?104:mid2?78:54),l=pt(i*22.5-9,22),r=pt(i*22.5+9,22);
+    rose.appendChild(el("path",{d:"M"+l[0]+" "+l[1]+" L"+tip[0]+" "+tip[1]+" L"+r[0]+" "+r[1],opacity:long?.8:.45}));}
+  rose.appendChild(el("circle",{cx:C,cy:C,r:22,opacity:.5}));
+  var letters=document.getElementById("letters");
+  var MARKS=[[0,"\u03BB",20],[45,"NE",11],[90,"E",17],[135,"SE",11],[180,"S",17],[225,"SW",11],[270,"W",17],[315,"NW",11]];
+  MARKS.forEach(function(m){var p=pt(m[0],114);var t=el("text",{x:p[0],y:p[1]+m[2]*0.36,"font-size":m[2],"font-weight":m[2]>12?500:400,opacity:m[2]>12?1:.7});
+    if(m[0]===0)t.setAttribute("fill","#a8741c");t.textContent=m[1];letters.appendChild(t);});
+
+  // places to visit, and what the needle thinks of them
+  var STOPS=[
+    {at:90,  say:"Calling in on E, which it has always thought was underrated."},
+    {at:180, say:"Having a look at S. It\u2019s warm down there."},
+    {at:270, say:"Stopping at W for a while, to wave at a star."},
+    {at:45,  say:"Halfway between two letters. Not lost. Just between."},
+    {at:135, say:"A book fell open at a page nobody was looking for. It says \u201Ccustard cream\u201D and nothing else."},
+    {at:225, say:"Nothing is being found. Nothing is being fixed."},
+    {at:315, say:"There\u2019s a sentence lying on the rug with its shoes off."},
+    {at:0,   say:"Drifting back round to \u03BB. Nothing makes it. It just likes the view from there."}
+  ];
+  var needle=document.getElementById("needle"), where=document.getElementById("where"), trail=document.getElementById("trail");
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var ang=0, vel=0, target=0, idx=-1, arriveAt=0, said=false, lastDot=0, dots=[];
+  function setNeedle(a){needle.setAttribute("transform","rotate("+a.toFixed(2)+" 170 170)");}
+  function say(t){where.classList.add("out");setTimeout(function(){where.textContent=t;where.classList.remove("out");},reduce?0:900);}
+
+  if(reduce){setNeedle(0);where.textContent=STOPS[STOPS.length-1].say;return;}
+
+  function pick(now){
+    // mostly somewhere new; every so often, home
+    var n;do{n=Math.floor(Math.random()*STOPS.length);}while(n===idx);
+    if(idx!==STOPS.length-1&&Math.random()<0.28)n=STOPS.length-1;
+    idx=n;
+    var want=STOPS[n].at, cur=((ang%360)+360)%360, diff=want-cur;
+    // take the scenic way round about a third of the time
+    if(diff>180)diff-=360;if(diff<-180)diff+=360;
+    if(Math.random()<0.33)diff+=(diff>0?-360:360);
+    target=ang+diff;said=false;arriveAt=0;
+  }
+  function frame(now){
+    var dt=Math.min(50,now-(frame.last||now))/1000;frame.last=now;
+    var sway=Math.sin(now/1700)*2.2+Math.sin(now/610)*0.7;
+    var err=(target+sway)-ang;
+    vel+= (err*0.55 - vel*1.35)*dt;          // soft spring, well damped
+    vel=Math.max(-26,Math.min(26,vel));      // it is in no hurry
+    ang+=vel*dt;
+    setNeedle(ang);
+    if(Math.abs(target-ang)<4&&Math.abs(vel)<6){
+      if(!said){said=true;say(STOPS[idx].say);arriveAt=now;}
+      else if(now-arriveAt>9500+Math.random()*40)pick(now);
+    }
+    if(now-lastDot>420&&Math.abs(vel)>1.5){
+      lastDot=now;var p=pt(ang,150);var c=el("circle",{cx:p[0],cy:p[1],r:1.6,fill:"#e7c57c"});c._t=now;trail.appendChild(c);dots.push(c);
+    }
+    for(var i=dots.length-1;i>=0;i--){var age=(now-dots[i]._t)/14000;if(age>=1){trail.removeChild(dots[i]);dots.splice(i,1);}else dots[i].setAttribute("opacity",(0.8*(1-age)).toFixed(2));}
+    requestAnimationFrame(frame);
+  }
+  setNeedle(0);
+  where.textContent="The needle is resting at \u03BB.";
+  setTimeout(function(){pick(performance.now());requestAnimationFrame(frame);},2600);
+})();
+</script>
+</body>
+</html>
